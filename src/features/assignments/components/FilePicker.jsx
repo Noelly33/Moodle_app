@@ -2,7 +2,7 @@ import { View, Text, TouchableOpacity, ActivityIndicator, Alert } from 'react-na
 import { useState } from 'react';
 import * as DocumentPicker from 'expo-document-picker';
 import { formatFileSize } from '@/shared/utils/format';
-import { colors } from '@/shared/theme/colors';
+import { useTheme } from '@/shared/theme/colors';
 
 const ACCEPTED_TYPES = [
   'application/pdf',
@@ -11,6 +11,7 @@ const ACCEPTED_TYPES = [
 ];
 
 export default function FilePicker({ onSubmit, submitting = false }) {
+  const { colors } = useTheme();
   const [selectedFile, setSelectedFile] = useState(null);
 
   const pickDocument = async () => {
@@ -30,33 +31,39 @@ export default function FilePicker({ onSubmit, submitting = false }) {
 
   return (
     <View>
-      <Text className="text-sm font-medium text-ink mb-2">PDF, DOC o DOCX (máx. 10 MB)</Text>
+      <Text className="text-sm font-medium mb-2" style={{ color: colors.ink }}>PDF, DOC o DOCX (máx. 10 MB)</Text>
 
-      <TouchableOpacity onPress={pickDocument} disabled={submitting} className="border border-line-strong rounded-lg bg-canvas p-3">
+      <TouchableOpacity
+        onPress={pickDocument}
+        disabled={submitting}
+        className="rounded-lg p-3"
+        style={{ borderWidth: 1, borderColor: colors.lineStrong, backgroundColor: colors.canvas }}
+      >
         <View className="flex-row items-center">
-          <View className="bg-subtle rounded px-3 py-2 mr-3">
-            <Text className="text-ink text-sm font-medium">Elegir archivo</Text>
+          <View className="rounded px-3 py-2 mr-3" style={{ backgroundColor: colors.subtle }}>
+            <Text className="text-sm font-medium" style={{ color: colors.ink }}>Elegir archivo</Text>
           </View>
-          <Text className="text-muted text-sm flex-1" numberOfLines={1}>
+          <Text className="text-sm flex-1" style={{ color: colors.muted }} numberOfLines={1}>
             {selectedFile ? selectedFile.name : 'Ningún archivo seleccionado'}
           </Text>
         </View>
       </TouchableOpacity>
 
       {selectedFile?.size ? (
-        <Text className="text-muted text-xs mt-1">Tamaño: {formatFileSize(selectedFile.size)}</Text>
+        <Text className="text-xs mt-1" style={{ color: colors.muted }}>Tamaño: {formatFileSize(selectedFile.size)}</Text>
       ) : null}
 
       {selectedFile && (
         <TouchableOpacity
           onPress={handleSubmit}
           disabled={submitting}
-          className={`rounded-lg p-3 items-center mt-3 ${submitting ? 'bg-disabled' : 'bg-primary'}`}
+          className="rounded-lg p-3 items-center mt-3"
+          style={{ backgroundColor: submitting ? colors.disabled : colors.primary }}
         >
           {submitting ? (
             <ActivityIndicator color={colors.onPrimary} />
           ) : (
-            <Text className="text-on-primary font-semibold text-sm">Enviar archivo</Text>
+            <Text className="font-semibold text-sm" style={{ color: colors.onPrimary }}>Enviar archivo</Text>
           )}
         </TouchableOpacity>
       )}

@@ -4,11 +4,12 @@ import { useState } from 'react';
 import { Feather } from '@expo/vector-icons';
 import HtmlContent from '@/shared/components/ui/HtmlContent';
 import Badge from '@/shared/components/ui/Badge';
+import Card from '@/shared/components/ui/Card';
 import { LoadingView, ErrorView } from '@/shared/components/ui/StateViews';
+import { useTheme } from '@/shared/theme/colors';
 import { formatDateTime, formatFileSize, isPast } from '@/shared/utils/format';
 import FilePicker from '../components/FilePicker';
 import { useAssignment } from '../hooks/useAssignment';
-import { colors } from '@/shared/theme/colors';
 
 const STATUS_LABELS = {
   new: { text: 'Sin entregar', color: 'warning' },
@@ -16,19 +17,8 @@ const STATUS_LABELS = {
   submitted: { text: 'Entregada', color: 'success' },
 };
 
-function Section({ title, icon, children }) {
-  return (
-    <View className="bg-surface rounded-lg p-4 mb-4 shadow-sm">
-      <View className="flex-row items-center mb-3">
-        {icon ? <Feather name={icon} size={18} color={colors.ink} /> : null}
-        <Text className={`text-lg font-bold text-ink ${icon ? 'ml-2' : ''}`}>{title}</Text>
-      </View>
-      {children}
-    </View>
-  );
-}
-
 export default function AssignmentScreen() {
+  const { colors } = useTheme();
   const { courseId, assignId, assignName } = useLocalSearchParams();
   const { assignment, loading, error, reload, submitting, submitText, submitFile } = useAssignment(
     Number(courseId),
@@ -65,27 +55,29 @@ export default function AssignmentScreen() {
     <>
       {header}
       <ScrollView
-        className="flex-1 bg-canvas"
+        style={{ flex: 1, backgroundColor: colors.canvas }}
         contentContainerStyle={{ padding: 16, paddingBottom: 40 }}
         refreshControl={<RefreshControl refreshing={loading} onRefresh={reload} />}
       >
-        <Section title="Descripción">
+        <Card title="Descripción">
           {assignment.intro ? (
             <HtmlContent html={assignment.intro} />
           ) : (
-            <Text className="text-muted">Sin descripción</Text>
+            <Text style={{ color: colors.muted }}>Sin descripción</Text>
           )}
-        </Section>
+        </Card>
 
-        <Section title="Fechas" icon="calendar">
-          <Text className="text-ink">Entrega: {formatDateTime(assignment.duedate)}</Text>
+        <Card title="Fechas" icon="calendar">
+          <Text style={{ color: colors.ink }}>Entrega: {formatDateTime(assignment.duedate)}</Text>
           {assignment.cutoffdate ? (
-            <Text className="text-ink mt-1">Cierre: {formatDateTime(assignment.cutoffdate)}</Text>
+            <Text className="mt-1" style={{ color: colors.ink }}>Cierre: {formatDateTime(assignment.cutoffdate)}</Text>
           ) : null}
-          {closed ? <Text className="text-danger mt-2 font-semibold">La tarea ya no acepta entregas.</Text> : null}
-        </Section>
+          {closed ? (
+            <Text className="mt-2 font-semibold" style={{ color: colors.danger }}>La tarea ya no acepta entregas.</Text>
+          ) : null}
+        </Card>
 
-        <Section title="Tu entrega" icon="inbox">
+        <Card title="Tu entrega" icon="inbox">
           <View className="flex-row mb-2">
             <Badge color={status.color} size="sm">{status.text}</Badge>
           </View>
@@ -93,33 +85,37 @@ export default function AssignmentScreen() {
           {submission.files.map(file => (
             <View key={file.fileurl} className="flex-row items-center mt-2">
               <Feather name="file" size={16} color={colors.muted} />
-              <Text className="ml-2 text-ink flex-1" numberOfLines={1}>{file.filename}</Text>
-              <Text className="text-muted text-xs">{formatFileSize(file.filesize)}</Text>
+              <Text className="ml-2 flex-1" style={{ color: colors.ink }} numberOfLines={1}>{file.filename}</Text>
+              <Text className="text-xs" style={{ color: colors.muted }}>{formatFileSize(file.filesize)}</Text>
             </View>
           ))}
           {submission.lastModified ? (
-            <Text className="text-muted text-xs mt-2">Última modificación: {formatDateTime(submission.lastModified)}</Text>
+            <Text className="text-xs mt-2" style={{ color: colors.muted }}>
+              Última modificación: {formatDateTime(submission.lastModified)}
+            </Text>
           ) : null}
-        </Section>
+        </Card>
 
         {feedback ? (
-          <Section title="Calificación" icon="award">
-            <Text className="text-2xl font-bold text-ink">{feedback.grade || 'Sin nota'}</Text>
+          <Card title="Calificación" icon="award">
+            <Text className="text-2xl font-bold" style={{ color: colors.ink }}>{feedback.grade || 'Sin nota'}</Text>
             {feedback.comments ? (
               <View className="mt-3">
-                <Text className="font-semibold text-ink mb-1">Comentarios del docente</Text>
+                <Text className="font-semibold mb-1" style={{ color: colors.ink }}>Comentarios del docente</Text>
                 <HtmlContent html={feedback.comments} />
               </View>
             ) : null}
-          </Section>
+          </Card>
         ) : null}
 
         {canSubmit && submissionTypes.onlineText ? (
-          <Section title="Texto en línea" icon="edit-3">
+          <Card title="Texto en línea" icon="edit-3">
             <TextInput
               multiline
               placeholder="Escribe tu entrega aquí..."
-              className="bg-canvas border border-line rounded-lg p-3 min-h-[100px]"
+              placeholderTextColor={colors.muted}
+              className="rounded-lg p-3 min-h-[100px]"
+              style={{ backgroundColor: colors.canvas, borderWidth: 1, borderColor: colors.line, color: colors.ink }}
               value={onlineText}
               onChangeText={setOnlineText}
               textAlignVertical="top"
@@ -128,21 +124,26 @@ export default function AssignmentScreen() {
             <TouchableOpacity
               onPress={handleTextSubmit}
               disabled={submitting}
-              className={`mt-3 p-4 rounded-xl flex-row justify-center items-center ${submitting ? 'bg-disabled' : 'bg-primary'}`}
+              className="mt-3 p-4 rounded-xl flex-row justify-center items-center"
+              style={{ backgroundColor: submitting ? colors.disabled : colors.primary }}
             >
-              <Text className="text-on-primary font-bold mr-2">Enviar texto</Text>
-              {submitting ? <ActivityIndicator size="small" color={colors.onPrimary} /> : <Feather name="send" size={16} color={colors.onPrimary} />}
+              <Text className="font-bold mr-2" style={{ color: colors.onPrimary }}>Enviar texto</Text>
+              {submitting ? (
+                <ActivityIndicator size="small" color={colors.onPrimary} />
+              ) : (
+                <Feather name="send" size={16} color={colors.onPrimary} />
+              )}
             </TouchableOpacity>
-          </Section>
+          </Card>
         ) : null}
 
         {canSubmit && submissionTypes.file ? (
-          <Section title="Archivo adjunto" icon="paperclip">
+          <Card title="Archivo adjunto" icon="paperclip">
             <FilePicker
               submitting={submitting}
               onSubmit={file => run(() => submitFile(file), 'Archivo enviado para calificación.')}
             />
-          </Section>
+          </Card>
         ) : null}
       </ScrollView>
     </>
