@@ -1,8 +1,9 @@
 import { useWindowDimensions } from 'react-native';
 import RenderHTML from 'react-native-render-html';
+import { colors } from '@/shared/theme/colors';
 
 const baseTagsStyles = {
-  body: { fontSize: 14, color: '#374151', lineHeight: 20 },
+  body: { fontSize: 14, color: colors.ink, lineHeight: 20 },
   p: { marginTop: 0, marginBottom: 8 },
   li: { marginBottom: 4 },
   h1: { fontSize: 20, fontWeight: 'bold', marginBottom: 8 },

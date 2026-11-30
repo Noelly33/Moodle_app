@@ -1,6 +1,6 @@
 import { Image } from "react-native";
 
-export default function LogoIndex({ size = 100, color = "#ffffff" }) {
+export default function LogoIndex({ size = 100 }) {
     return (
         <Image
             source={require('../../../../assets/logoIndex.png')}

@@ -52,7 +52,7 @@ export default function DiscussionScreen() {
           refreshControl={<RefreshControl refreshing={loading} onRefresh={reload} />}
         >
           {alert && <Dialog type={alert.type} message={alert.message} onClose={() => setAlert(null)} />}
-          {closed && <Text className="text-red-600 font-semibold mb-3">Este foro ya no acepta respuestas.</Text>}
+          {closed && <Text className="text-danger font-semibold mb-3">Este foro ya no acepta respuestas.</Text>}
 
           {tree.length ? (
             tree.map(post => (

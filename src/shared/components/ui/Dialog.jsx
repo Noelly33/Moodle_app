@@ -1,5 +1,6 @@
 import { View, Text, Pressable } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import { colors } from "@/shared/theme/colors";
 
 export default function Dialog({
   type = "error",
@@ -11,18 +12,18 @@ export default function Dialog({
   return (
     <View
       className={`flex-row items-start gap-2 p-3 rounded-lg mb-3 ${
-        isError ? "bg-red-100" : "bg-green-100"
+        isError ? "bg-danger-soft" : "bg-success-soft"
       }`}
     >
       <Ionicons
         name={isError ? "alert-circle" : "checkmark-circle"}
         size={22}
-        color={isError ? "#dc2626" : "#16a34a"}
+        color={isError ? colors.danger : colors.success}
       />
 
       <Text
         className={`flex-1 text-sm ${
-          isError ? "text-red-700" : "text-green-700"
+          isError ? "text-danger-dark" : "text-success-dark"
         }`}
       >
         {message}
@@ -33,7 +34,7 @@ export default function Dialog({
           <Ionicons
             name="close"
             size={18}
-            color={isError ? "#dc2626" : "#16a34a"}
+            color={isError ? colors.danger : colors.success}
           />
         </Pressable>
       )}

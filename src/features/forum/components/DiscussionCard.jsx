@@ -1,5 +1,6 @@
 import { View, Text, TouchableOpacity } from "react-native";
 import { Feather } from "@expo/vector-icons";
+import { colors } from '@/shared/theme/colors';
 
 export default function DiscussionCard({
   title,
@@ -15,24 +16,24 @@ export default function DiscussionCard({
       onPress={onPress}
       className="rounded-2xl p-4 mb-3 shadow-sm"
       style={{ 
-        backgroundColor: '#FFFFFF',
+        backgroundColor: colors.surface,
         borderWidth: 1,
-        borderColor: '#E5E7EB'
+        borderColor: colors.line
       }}
       activeOpacity={0.7}
     >
       <Text 
-        className="text-base font-semibold text-gray-900 mb-1"
+        className="text-base font-semibold text-ink mb-1"
         numberOfLines={2}
       >
         {title}
       </Text>
 
       <View className="flex-row items-center mb-3">
-        <Text className="text-sm font-medium text-blue-600">
+        <Text className="text-sm font-medium text-primary">
           {author}
         </Text>
-        <Text className="text-sm text-gray-500 ml-1">
+        <Text className="text-sm text-muted ml-1">
           · {date}
         </Text>
       </View>
@@ -45,14 +46,14 @@ export default function DiscussionCard({
           }}
           className="flex-row items-center"
         >
-          <Feather name="message-circle" size={16} color="#3B82F6" />
-          <Text className="ml-2 text-sm text-blue-600 font-medium">
+          <Feather name="message-circle" size={16} color={colors.primary} />
+          <Text className="ml-2 text-sm text-primary font-medium">
             {replies} respuestas
           </Text>
         </TouchableOpacity>
 
         {lastReply && (
-          <Text className="text-xs text-gray-400">
+          <Text className="text-xs text-muted">
             Última: {lastReply}
           </Text>
         )}

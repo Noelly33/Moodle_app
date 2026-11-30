@@ -8,6 +8,7 @@ import { LoadingView, ErrorView, EmptyView, OfflineBanner } from '@/shared/compo
 import { openModule } from '@/shared/navigation/routes';
 import CourseInfoCard from '../components/CourseInfoCard';
 import { useCourseContent } from '../hooks/useCourses';
+import { colors } from '@/shared/theme/colors';
 
 const NAVIGABLE_TYPES = ['assign', 'forum', 'resource'];
 
@@ -31,7 +32,7 @@ function SectionContent({ courseId, section }) {
           />
         ))
       ) : (
-        <Text className="text-gray-500 text-sm text-center py-4">Sin actividades en esta unidad</Text>
+        <Text className="text-muted text-sm text-center py-4">Sin actividades en esta unidad</Text>
       )}
     </View>
   );
@@ -53,7 +54,7 @@ export default function CourseDetailScreen() {
   const accordionItems = units.map((section, index) => ({
     title: (
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-        <Feather name="book" size={18} color="#111827" style={{ marginRight: 8 }} />
+        <Feather name="book" size={18} color={colors.ink} style={{ marginRight: 8 }} />
         <Text>{section.title || `Unidad ${index + 1}`}</Text>
       </View>
     ),
@@ -64,7 +65,7 @@ export default function CourseDetailScreen() {
     <>
       {header}
       <ScrollView
-        className="bg-white"
+        className="bg-surface"
         contentContainerStyle={{ padding: 16 }}
         refreshControl={<RefreshControl refreshing={loading} onRefresh={reload} />}
       >
@@ -77,7 +78,7 @@ export default function CourseDetailScreen() {
         {accordionItems.length ? (
           <Accordion items={accordionItems} />
         ) : (
-          <Text className="text-center text-gray-500 mt-8">No hay unidades disponibles</Text>
+          <Text className="text-center text-muted mt-8">No hay unidades disponibles</Text>
         )}
       </ScrollView>
     </>

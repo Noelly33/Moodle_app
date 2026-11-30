@@ -18,6 +18,7 @@ import LogoIndex from '@/shared/components/ui/LogoIndex';
 import { useGoogleSignIn } from '../hooks/useGoogleSignIn';
 import { useAuth } from '../context/AuthProvider';
 import { loginWithGoogle } from '../api';
+import { colors } from '@/shared/theme/colors';
 
 WebBrowser.maybeCompleteAuthSession();
 
@@ -45,7 +46,7 @@ export default function LoginScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-white">
+    <SafeAreaView className="flex-1 bg-surface">
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         className="flex-1"
@@ -58,10 +59,10 @@ export default function LoginScreen() {
             {/* Logo */}
             <View className="items-center mb-12">
               <LogoIndex size={200} />
-              <Text className="text-3xl font-bold text-gray-900 mt-4">
+              <Text className="text-3xl font-bold text-ink mt-4">
                 Bienvenido
               </Text>
-              <Text className="text-gray-600 text-center mt-2">
+              <Text className="text-muted text-center mt-2">
                 Inicia sesión para continuar
               </Text>
             </View>
@@ -72,15 +73,15 @@ export default function LoginScreen() {
               disabled={loading}
               activeOpacity={0.8}
               className={`rounded-lg py-4 px-4 flex-row items-center justify-center mb-6 ${
-                loading ? 'bg-gray-200' : 'bg-white'
+                loading ? 'bg-subtle' : 'bg-surface'
               }`}
               style={{
                 borderWidth: 1,
-                borderColor: '#D1D5DB',
+                borderColor: colors.lineStrong,
               }}
             >
               {loading ? (
-                <ActivityIndicator color="#374151" />
+                <ActivityIndicator color={colors.ink} />
               ) : (
                 <>
                   <View className="mr-3">
@@ -103,7 +104,7 @@ export default function LoginScreen() {
                       />
                     </Svg>
                   </View>
-                  <Text className="text-gray-700 text-base font-semibold">
+                  <Text className="text-ink text-base font-semibold">
                     Continuar con Google
                   </Text>
                 </>

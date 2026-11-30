@@ -1,41 +1,22 @@
 import { TouchableOpacity, Text, ActivityIndicator, StyleSheet } from 'react-native';
+import { colors } from '@/shared/theme/colors';
+
+const BACKGROUNDS = {
+  primary: colors.primary,
+  danger: colors.danger,
+  success: colors.success,
+};
 
 export default function Button({ children, onPress, color = 'primary', loading = false, ...props }) {
-  const getButtonStyle = () => {
-    switch (color) {
-      case 'danger':
-        return styles.dangerButton;
-      case 'success':
-        return styles.successButton;
-      default:
-        return styles.primaryButton;
-    }
-  };
-
-  const getTextStyle = () => {
-    switch (color) {
-      case 'danger':
-        return styles.dangerText;
-      case 'success':
-        return styles.successText;
-      default:
-        return styles.primaryText;
-    }
-  };
-
   return (
     <TouchableOpacity
-      style={[styles.button, getButtonStyle()]}
+      style={[styles.button, { backgroundColor: BACKGROUNDS[color] || colors.primary }]}
       onPress={onPress}
       disabled={loading}
       activeOpacity={0.8}
       {...props}
     >
-      {loading ? (
-        <ActivityIndicator color="#FFFFFF" />
-      ) : (
-        <Text style={[styles.text, getTextStyle()]}>{children}</Text>
-      )}
+      {loading ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={styles.text}>{children}</Text>}
     </TouchableOpacity>
   );
 }
@@ -49,26 +30,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     minHeight: 48,
   },
-  primaryButton: {
-    backgroundColor: '#2563EB',
-  },
-  dangerButton: {
-    backgroundColor: '#DC2626',
-  },
-  successButton: {
-    backgroundColor: '#16A34A',
-  },
   text: {
     fontSize: 16,
     fontWeight: '600',
-  },
-  primaryText: {
-    color: '#FFFFFF',
-  },
-  dangerText: {
-    color: '#FFFFFF',
-  },
-  successText: {
-    color: '#FFFFFF',
+    color: colors.onPrimary,
   },
 });

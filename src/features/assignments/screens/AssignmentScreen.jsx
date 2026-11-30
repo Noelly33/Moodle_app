@@ -8,19 +8,20 @@ import { LoadingView, ErrorView } from '@/shared/components/ui/StateViews';
 import { formatDateTime, formatFileSize, isPast } from '@/shared/utils/format';
 import FilePicker from '../components/FilePicker';
 import { useAssignment } from '../hooks/useAssignment';
+import { colors } from '@/shared/theme/colors';
 
 const STATUS_LABELS = {
-  new: { text: 'Sin entregar', color: 'red' },
-  draft: { text: 'Borrador', color: 'yellow' },
-  submitted: { text: 'Entregada', color: 'green' },
+  new: { text: 'Sin entregar', color: 'warning' },
+  draft: { text: 'Borrador', color: 'neutral' },
+  submitted: { text: 'Entregada', color: 'success' },
 };
 
 function Section({ title, icon, children }) {
   return (
-    <View className="bg-white rounded-lg p-4 mb-4 shadow-sm">
+    <View className="bg-surface rounded-lg p-4 mb-4 shadow-sm">
       <View className="flex-row items-center mb-3">
-        {icon ? <Feather name={icon} size={18} color="#1F2937" /> : null}
-        <Text className={`text-lg font-bold text-gray-800 ${icon ? 'ml-2' : ''}`}>{title}</Text>
+        {icon ? <Feather name={icon} size={18} color={colors.ink} /> : null}
+        <Text className={`text-lg font-bold text-ink ${icon ? 'ml-2' : ''}`}>{title}</Text>
       </View>
       {children}
     </View>
@@ -64,7 +65,7 @@ export default function AssignmentScreen() {
     <>
       {header}
       <ScrollView
-        className="flex-1 bg-gray-50"
+        className="flex-1 bg-canvas"
         contentContainerStyle={{ padding: 16, paddingBottom: 40 }}
         refreshControl={<RefreshControl refreshing={loading} onRefresh={reload} />}
       >
@@ -72,16 +73,16 @@ export default function AssignmentScreen() {
           {assignment.intro ? (
             <HtmlContent html={assignment.intro} />
           ) : (
-            <Text className="text-gray-500">Sin descripción</Text>
+            <Text className="text-muted">Sin descripción</Text>
           )}
         </Section>
 
         <Section title="Fechas" icon="calendar">
-          <Text className="text-gray-700">Entrega: {formatDateTime(assignment.duedate)}</Text>
+          <Text className="text-ink">Entrega: {formatDateTime(assignment.duedate)}</Text>
           {assignment.cutoffdate ? (
-            <Text className="text-gray-700 mt-1">Cierre: {formatDateTime(assignment.cutoffdate)}</Text>
+            <Text className="text-ink mt-1">Cierre: {formatDateTime(assignment.cutoffdate)}</Text>
           ) : null}
-          {closed ? <Text className="text-red-600 mt-2 font-semibold">La tarea ya no acepta entregas.</Text> : null}
+          {closed ? <Text className="text-danger mt-2 font-semibold">La tarea ya no acepta entregas.</Text> : null}
         </Section>
 
         <Section title="Tu entrega" icon="inbox">
@@ -91,22 +92,22 @@ export default function AssignmentScreen() {
           {submission.onlineText ? <HtmlContent html={submission.onlineText} /> : null}
           {submission.files.map(file => (
             <View key={file.fileurl} className="flex-row items-center mt-2">
-              <Feather name="file" size={16} color="#6B7280" />
-              <Text className="ml-2 text-gray-700 flex-1" numberOfLines={1}>{file.filename}</Text>
-              <Text className="text-gray-500 text-xs">{formatFileSize(file.filesize)}</Text>
+              <Feather name="file" size={16} color={colors.muted} />
+              <Text className="ml-2 text-ink flex-1" numberOfLines={1}>{file.filename}</Text>
+              <Text className="text-muted text-xs">{formatFileSize(file.filesize)}</Text>
             </View>
           ))}
           {submission.lastModified ? (
-            <Text className="text-gray-500 text-xs mt-2">Última modificación: {formatDateTime(submission.lastModified)}</Text>
+            <Text className="text-muted text-xs mt-2">Última modificación: {formatDateTime(submission.lastModified)}</Text>
           ) : null}
         </Section>
 
         {feedback ? (
           <Section title="Calificación" icon="award">
-            <Text className="text-2xl font-bold text-gray-900">{feedback.grade || 'Sin nota'}</Text>
+            <Text className="text-2xl font-bold text-ink">{feedback.grade || 'Sin nota'}</Text>
             {feedback.comments ? (
               <View className="mt-3">
-                <Text className="font-semibold text-gray-700 mb-1">Comentarios del docente</Text>
+                <Text className="font-semibold text-ink mb-1">Comentarios del docente</Text>
                 <HtmlContent html={feedback.comments} />
               </View>
             ) : null}
@@ -118,7 +119,7 @@ export default function AssignmentScreen() {
             <TextInput
               multiline
               placeholder="Escribe tu entrega aquí..."
-              className="bg-gray-50 border border-gray-200 rounded-lg p-3 min-h-[100px]"
+              className="bg-canvas border border-line rounded-lg p-3 min-h-[100px]"
               value={onlineText}
               onChangeText={setOnlineText}
               textAlignVertical="top"
@@ -127,10 +128,10 @@ export default function AssignmentScreen() {
             <TouchableOpacity
               onPress={handleTextSubmit}
               disabled={submitting}
-              className={`mt-3 p-4 rounded-xl flex-row justify-center items-center ${submitting ? 'bg-gray-300' : 'bg-indigo-600'}`}
+              className={`mt-3 p-4 rounded-xl flex-row justify-center items-center ${submitting ? 'bg-disabled' : 'bg-primary'}`}
             >
-              <Text className="text-white font-bold mr-2">Enviar texto</Text>
-              {submitting ? <ActivityIndicator size="small" color="white" /> : <Feather name="send" size={16} color="white" />}
+              <Text className="text-on-primary font-bold mr-2">Enviar texto</Text>
+              {submitting ? <ActivityIndicator size="small" color={colors.onPrimary} /> : <Feather name="send" size={16} color={colors.onPrimary} />}
             </TouchableOpacity>
           </Section>
         ) : null}

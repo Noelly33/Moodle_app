@@ -2,6 +2,7 @@ import { Pressable, Text, Animated, View, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
+import { colors } from '@/shared/theme/colors';
 
 export default function DrawerSubMenuItem({ item, onNavigate }) {
   const router = useRouter();
@@ -50,7 +51,7 @@ export default function DrawerSubMenuItem({ item, onNavigate }) {
               ],
             }}
           >
-            <Ionicons name="chevron-down" size={16} color="#5A5C5E" />
+            <Ionicons name="chevron-down" size={16} color={colors.muted} />
           </Animated.View>
         )}
       </Pressable>
@@ -88,20 +89,20 @@ const styles = StyleSheet.create({
     paddingRight: 20,
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#f8fafc',
+    backgroundColor: colors.canvas,
   },
   subMenuText: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#5A5C5E',
+    color: colors.ink,
   },
   subSubMenuItem: {
     paddingVertical: 10,
     paddingLeft: 80,
-    backgroundColor: '#e2e8f0',
+    backgroundColor: colors.subtle,
   },
   subSubMenuText: {
     fontSize: 13,
-    color: '#5A5C5E',
+    color: colors.muted,
   },
 });

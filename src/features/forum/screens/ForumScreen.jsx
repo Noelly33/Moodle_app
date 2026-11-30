@@ -28,10 +28,10 @@ export default function ForumScreen() {
         refreshControl={<RefreshControl refreshing={loading} onRefresh={reload} />}
         ListHeaderComponent={
           forum ? (
-            <View className="bg-white rounded-lg p-4 mb-4 border border-gray-200">
+            <View className="bg-surface rounded-lg p-4 mb-4 border border-line">
               {forum.intro ? <HtmlContent html={forum.intro} /> : null}
-              {forum.duedate ? <Text className="text-blue-600 mt-2">Fecha de entrega: {formatDateTime(forum.duedate)}</Text> : null}
-              {closed ? <Text className="text-red-600 mt-1 font-semibold">El foro está cerrado.</Text> : null}
+              {forum.duedate ? <Text className="text-primary mt-2">Fecha de entrega: {formatDateTime(forum.duedate)}</Text> : null}
+              {closed ? <Text className="text-danger mt-1 font-semibold">El foro está cerrado.</Text> : null}
             </View>
           ) : null
         }

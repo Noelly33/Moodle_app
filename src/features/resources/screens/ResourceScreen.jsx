@@ -7,11 +7,12 @@ import { LoadingView, ErrorView, EmptyView, OfflineBanner } from '@/shared/compo
 import { formatFileSize } from '@/shared/utils/format';
 import { useCourseResource } from '../hooks/useResources';
 import { downloadAndOpen } from '../service';
+import { colors } from '@/shared/theme/colors';
 
 function FileIcon({ mimetype }) {
-  if (mimetype?.includes('pdf')) return <MaterialIcons name="picture-as-pdf" size={40} color="#DC2626" />;
-  if (mimetype?.startsWith('image/')) return <Feather name="image" size={40} color="#2563EB" />;
-  return <Feather name="file" size={40} color="#6B7280" />;
+  if (mimetype?.includes('pdf')) return <MaterialIcons name="picture-as-pdf" size={40} color={colors.danger} />;
+  if (mimetype?.startsWith('image/')) return <Feather name="image" size={40} color={colors.primary} />;
+  return <Feather name="file" size={40} color={colors.muted} />;
 }
 
 export default function ResourceScreen() {
@@ -40,15 +41,15 @@ export default function ResourceScreen() {
   return (
     <>
       {header}
-      <ScrollView className="flex-1 bg-gray-50" contentContainerStyle={{ padding: 16 }}>
+      <ScrollView className="flex-1 bg-canvas" contentContainerStyle={{ padding: 16 }}>
         <OfflineBanner visible={offline} />
 
-        <View className="bg-white rounded-lg p-4 mb-4 shadow-sm">
-          <Text className="text-lg font-bold text-gray-800">{title}</Text>
+        <View className="bg-surface rounded-lg p-4 mb-4 shadow-sm">
+          <Text className="text-lg font-bold text-ink">{title}</Text>
           {resource.section?.name ? (
             <View className="flex-row items-center mt-2">
-              <Feather name="folder" size={16} color="#6B7280" />
-              <Text className="text-gray-600 ml-2">{resource.section.name}</Text>
+              <Feather name="folder" size={16} color={colors.muted} />
+              <Text className="text-muted ml-2">{resource.section.name}</Text>
             </View>
           ) : null}
           {resource.description ? (
@@ -58,28 +59,28 @@ export default function ResourceScreen() {
           ) : null}
         </View>
 
-        <View className="bg-white rounded-lg p-4 shadow-sm">
-          <Text className="text-lg font-bold text-gray-800 mb-3">Archivos ({resource.files.length})</Text>
+        <View className="bg-surface rounded-lg p-4 shadow-sm">
+          <Text className="text-lg font-bold text-ink mb-3">Archivos ({resource.files.length})</Text>
 
           {resource.files.map((file, index) => {
             const downloading = downloadingUrl === file.fileurl;
             return (
-              <View key={file.fileurl} className={`pt-3 ${index > 0 ? 'border-t border-gray-100 mt-3' : ''}`}>
+              <View key={file.fileurl} className={`pt-3 ${index > 0 ? 'border-t border-line mt-3' : ''}`}>
                 <View className="flex-row items-start mb-3">
                   <FileIcon mimetype={file.mimetype} />
                   <View className="flex-1 ml-3">
-                    <Text className="font-medium text-gray-800 text-base" numberOfLines={2}>{file.filename}</Text>
-                    <Text className="text-sm text-gray-500 mt-1">{formatFileSize(file.filesize)}</Text>
+                    <Text className="font-medium text-ink text-base" numberOfLines={2}>{file.filename}</Text>
+                    <Text className="text-sm text-muted mt-1">{formatFileSize(file.filesize)}</Text>
                   </View>
                 </View>
 
                 <TouchableOpacity
                   onPress={() => handleOpen(file)}
                   disabled={Boolean(downloadingUrl)}
-                  className={`rounded-lg p-3 flex-row items-center justify-center ${downloadingUrl ? 'bg-gray-400' : 'bg-blue-600'}`}
+                  className={`rounded-lg p-3 flex-row items-center justify-center ${downloadingUrl ? 'bg-disabled' : 'bg-primary'}`}
                 >
-                  {downloading ? <ActivityIndicator color="#FFFFFF" size="small" /> : <Feather name="download" size={18} color="#FFFFFF" />}
-                  <Text className="text-white font-medium ml-2">{downloading ? 'Descargando...' : 'Abrir archivo'}</Text>
+                  {downloading ? <ActivityIndicator color={colors.onPrimary} size="small" /> : <Feather name="download" size={18} color={colors.onPrimary} />}
+                  <Text className="text-on-primary font-medium ml-2">{downloading ? 'Descargando...' : 'Abrir archivo'}</Text>
                 </TouchableOpacity>
               </View>
             );

@@ -6,6 +6,7 @@ import LogoIndex from '../ui/LogoIndex';
 import Button from '../ui/Button';
 import { useAuth } from '@/features/auth/context/AuthProvider';
 import { useRouter } from 'expo-router';
+import { colors } from '@/shared/theme/colors';
 
 export default function CustomDrawer({ onNavigate }) {
   const menu = menuItems;
@@ -68,7 +69,7 @@ export default function CustomDrawer({ onNavigate }) {
 
       <ScrollView>
         {loading ? (
-          <Text style={{ textAlign: 'center', padding: 20, color: '#6B7280' }}>
+          <Text style={{ textAlign: 'center', padding: 20, color: colors.muted }}>
             Cargando menú...
           </Text>
         ) : (
@@ -88,7 +89,7 @@ export default function CustomDrawer({ onNavigate }) {
               />
             ))
           ) : (
-            <Text style={{ textAlign: 'center', padding: 20, color: '#6B7280' }}>
+            <Text style={{ textAlign: 'center', padding: 20, color: colors.muted }}>
               No hay elementos en el menú
             </Text>
           )
