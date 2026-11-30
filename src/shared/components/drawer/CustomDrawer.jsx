@@ -6,9 +6,10 @@ import LogoIndex from '../ui/LogoIndex';
 import Button from '../ui/Button';
 import { useAuth } from '@/features/auth/context/AuthProvider';
 import { useRouter } from 'expo-router';
-import { colors } from '@/shared/theme/colors';
+import { useTheme } from '@/shared/theme/colors';
 
 export default function CustomDrawer({ onNavigate }) {
+  const { colors } = useTheme();
   const menu = menuItems;
   const loading = false;
   const router = useRouter();

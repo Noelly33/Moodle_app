@@ -1,28 +1,29 @@
 import { View, Text, Pressable } from 'react-native';
 import Badge from './Badge';
 import { stripHtml } from '@/shared/utils/html';
-import { colors, moduleColors, cardShadow } from '@/shared/theme/colors';
+import { cardStyle, getModuleColors, useTheme } from '@/shared/theme/colors';
 
 const TYPE_LABELS = { assign: 'Tarea', forum: 'Foro', resource: 'Recurso' };
 
+/** Etiqueta del estado de entrega que calcula el backend (ver activities/service.ts). */
+function StatusBadge({ status, type }) {
+  if (status === 'entregada') {
+    return <Badge color="success" size="sm">{type === 'forum' ? 'Participaste' : 'Entregada'}</Badge>;
+  }
+  if (status === 'vencida') return <Badge color="danger" size="sm">Vencida</Badge>;
+  if (status === 'pendiente') return <Badge color="warning" size="sm">Pendiente</Badge>;
+  return null;
+}
+
 export default function ActivityCard({ data, onPress }) {
+  const { colors } = useTheme();
   const type = data?.tipo?.toLowerCase();
-  const typeColor = moduleColors[type] || moduleColors.default;
+  const typeColor = getModuleColors(colors, type);
   const label = TYPE_LABELS[type] || data?.tipo || 'Actividad';
-  const overdue = data?.estado === 'vencido';
+  const overdue = data?.estado === 'vencida';
 
   const content = (
-    <View
-      style={{
-        borderWidth: 1,
-        borderColor: colors.line,
-        borderRadius: 12,
-        backgroundColor: colors.surface,
-        marginBottom: 12,
-        overflow: 'hidden',
-        ...cardShadow,
-      }}
-    >
+    <View style={{ ...cardStyle(colors), marginBottom: 12, overflow: 'hidden' }}>
       {/* Franja lateral con el color del tipo de actividad */}
       <View style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 6, backgroundColor: typeColor.text }} />
 
@@ -31,8 +32,7 @@ export default function ActivityCard({ data, onPress }) {
           <Text style={{ flex: 1, marginRight: 8, fontSize: 16, fontWeight: 'bold', color: colors.ink }}>
             {data?.nombre}
           </Text>
-          {data?.estado === 'pendiente' && <Badge color="warning" size="sm">Pendiente</Badge>}
-          {overdue && <Badge color="danger" size="sm">Vencido</Badge>}
+          <StatusBadge status={data?.estado} type={type} />
         </View>
 
         <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>

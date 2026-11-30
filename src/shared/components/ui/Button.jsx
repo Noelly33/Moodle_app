@@ -1,38 +1,35 @@
-import { TouchableOpacity, Text, ActivityIndicator, StyleSheet } from 'react-native';
-import { colors } from '@/shared/theme/colors';
+import { TouchableOpacity, Text, ActivityIndicator } from 'react-native';
+import { useTheme } from '@/shared/theme/colors';
 
-const BACKGROUNDS = {
-  primary: colors.primary,
-  danger: colors.danger,
-  success: colors.success,
-};
+/** Botón principal. color: "primary" | "danger" | "success". */
+export default function Button({ children, onPress, color = 'primary', loading = false, disabled = false, style, ...props }) {
+  const { colors } = useTheme();
+  const background = disabled ? colors.disabled : colors[color] || colors.primary;
 
-export default function Button({ children, onPress, color = 'primary', loading = false, ...props }) {
   return (
     <TouchableOpacity
-      style={[styles.button, { backgroundColor: BACKGROUNDS[color] || colors.primary }]}
+      style={[
+        {
+          paddingVertical: 12,
+          paddingHorizontal: 24,
+          borderRadius: 8,
+          alignItems: 'center',
+          justifyContent: 'center',
+          minHeight: 48,
+          backgroundColor: background,
+        },
+        style,
+      ]}
       onPress={onPress}
-      disabled={loading}
+      disabled={loading || disabled}
       activeOpacity={0.8}
       {...props}
     >
-      {loading ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={styles.text}>{children}</Text>}
+      {loading ? (
+        <ActivityIndicator color={colors.onPrimary} />
+      ) : (
+        <Text style={{ fontSize: 16, fontWeight: '600', color: colors.onPrimary }}>{children}</Text>
+      )}
     </TouchableOpacity>
   );
 }
-
-const styles = StyleSheet.create({
-  button: {
-    paddingVertical: 12,
-    paddingHorizontal: 24,
-    borderRadius: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-    minHeight: 48,
-  },
-  text: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: colors.onPrimary,
-  },
-});

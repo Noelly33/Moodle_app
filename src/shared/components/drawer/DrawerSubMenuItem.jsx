@@ -1,11 +1,12 @@
-import { Pressable, Text, Animated, View, StyleSheet } from 'react-native';
+import { Pressable, Text, Animated, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
-import { colors } from '@/shared/theme/colors';
+import { useTheme } from '@/shared/theme/colors';
 
 export default function DrawerSubMenuItem({ item, onNavigate }) {
   const router = useRouter();
+  const { colors } = useTheme();
   const [expanded, setExpanded] = useState(false);
   const [animation] = useState(new Animated.Value(0));
 
@@ -20,12 +21,10 @@ export default function DrawerSubMenuItem({ item, onNavigate }) {
     setExpanded(!expanded);
   };
 
-  const handleNavigation = (route) => {
+  const handleNavigation = route => {
     if (route) {
       router.push(route);
-      if (onNavigate) {
-        onNavigate();
-      }
+      onNavigate?.();
     }
   };
 
@@ -33,9 +32,16 @@ export default function DrawerSubMenuItem({ item, onNavigate }) {
     <View>
       <Pressable
         onPress={() => (hasSubItems ? toggle() : handleNavigation(item.route))}
-        style={styles.subMenuItem}
+        style={{
+          paddingVertical: 12,
+          paddingLeft: 60,
+          paddingRight: 20,
+          flexDirection: 'row',
+          alignItems: 'center',
+          backgroundColor: colors.canvas,
+        }}
       >
-        <Text style={styles.subMenuText}>{item.label}</Text>
+        <Text style={{ fontSize: 14, fontWeight: '600', color: colors.ink }}>{item.label}</Text>
 
         {hasSubItems && (
           <Animated.View
@@ -60,10 +66,7 @@ export default function DrawerSubMenuItem({ item, onNavigate }) {
         <Animated.View
           style={{
             overflow: 'hidden',
-            maxHeight: animation.interpolate({
-              inputRange: [0, 1],
-              outputRange: [0, 400],
-            }),
+            maxHeight: animation.interpolate({ inputRange: [0, 1], outputRange: [0, 400] }),
             opacity: animation,
           }}
         >
@@ -71,9 +74,9 @@ export default function DrawerSubMenuItem({ item, onNavigate }) {
             <Pressable
               key={index}
               onPress={() => handleNavigation(subItem.route)}
-              style={styles.subSubMenuItem}
+              style={{ paddingVertical: 10, paddingLeft: 80, backgroundColor: colors.subtle }}
             >
-              <Text style={styles.subSubMenuText}>{subItem.label}</Text>
+              <Text style={{ fontSize: 13, color: colors.muted }}>{subItem.label}</Text>
             </Pressable>
           ))}
         </Animated.View>
@@ -81,28 +84,3 @@ export default function DrawerSubMenuItem({ item, onNavigate }) {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  subMenuItem: {
-    paddingVertical: 12,
-    paddingLeft: 60,
-    paddingRight: 20,
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: colors.canvas,
-  },
-  subMenuText: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: colors.ink,
-  },
-  subSubMenuItem: {
-    paddingVertical: 10,
-    paddingLeft: 80,
-    backgroundColor: colors.subtle,
-  },
-  subSubMenuText: {
-    fontSize: 13,
-    color: colors.muted,
-  },
-});

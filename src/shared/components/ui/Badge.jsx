@@ -1,24 +1,24 @@
 import { Text } from 'react-native';
+import { useTheme } from '@/shared/theme/colors';
 
-const SIZES = {
-  sm: 'text-xs',
-  base: 'text-sm',
-  lg: 'text-base',
-};
+const SIZES = { sm: 12, base: 14, lg: 16 };
 
-// Colores de la paleta (tailwind.config.js). Se usan por significado, no por tono.
-const COLORS = {
-  primary: 'bg-primary-soft text-primary-dark',
-  neutral: 'bg-subtle text-muted',
-  danger: 'bg-danger-soft text-danger-dark',
-  success: 'bg-success-soft text-success-dark',
-  warning: 'bg-warning-soft text-warning-dark',
-};
-
+/** Etiqueta redondeada. color: "primary" | "neutral" | "danger" | "success" | "warning". */
 export default function Badge({ color = 'primary', size = 'base', children }) {
+  const { colors } = useTheme();
+  const tones = {
+    primary: [colors.primarySoft, colors.primaryStrong],
+    neutral: [colors.subtle, colors.muted],
+    danger: [colors.dangerSoft, colors.dangerStrong],
+    success: [colors.successSoft, colors.successStrong],
+    warning: [colors.warningSoft, colors.warningStrong],
+  };
+  const [background, text] = tones[color] || tones.primary;
+
   return (
     <Text
-      className={`${SIZES[size] || SIZES.base} ${COLORS[color] || COLORS.primary} font-semibold px-2.5 py-0.5 rounded-full text-center overflow-hidden`}
+      className="font-semibold px-2.5 py-0.5 rounded-full text-center overflow-hidden"
+      style={{ fontSize: SIZES[size] || SIZES.base, backgroundColor: background, color: text }}
       numberOfLines={1}
     >
       {children}
