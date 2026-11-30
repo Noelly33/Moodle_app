@@ -1,10 +1,12 @@
 import { Stack } from 'expo-router';
 import MenuButton from '@/shared/components/drawer/MenuButton';
-import { headerOptions } from '@/shared/theme/colors';
+import { headerOptions, useTheme } from '@/shared/theme/colors';
 
 export default function CoursesLayout() {
+  const { colors } = useTheme();
+
   return (
-    <Stack screenOptions={{ ...headerOptions, headerShown: true }}>
+    <Stack screenOptions={{ ...headerOptions(colors), headerShown: true }}>
       <Stack.Screen name="index" options={{ headerTitle: 'Mis cursos', headerLeft: () => <MenuButton /> }} />
       <Stack.Screen name="[courseId]/index" options={{ headerTitle: 'Detalle del curso' }} />
       <Stack.Screen name="[courseId]/assign/[assignId]/index" options={{ headerTitle: 'Tarea' }} />

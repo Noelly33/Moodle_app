@@ -18,10 +18,12 @@ import LogoIndex from '@/shared/components/ui/LogoIndex';
 import { useGoogleSignIn } from '../hooks/useGoogleSignIn';
 import { useAuth } from '../context/AuthProvider';
 import { loginWithGoogle } from '../api';
+import { useTheme } from '@/shared/theme/colors';
 
 WebBrowser.maybeCompleteAuthSession();
 
 export default function LoginScreen() {
+  const { colors } = useTheme();
   const { signIn: saveSession } = useAuth();
   const { signIn: pickGoogleAccount } = useGoogleSignIn();
   const [loading, setLoading] = useState(false);
@@ -45,7 +47,7 @@ export default function LoginScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-white">
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }}>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         className="flex-1"
@@ -58,10 +60,10 @@ export default function LoginScreen() {
             {/* Logo */}
             <View className="items-center mb-12">
               <LogoIndex size={200} />
-              <Text className="text-3xl font-bold text-gray-900 mt-4">
+              <Text className="text-3xl font-bold mt-4" style={{ color: colors.ink }}>
                 Bienvenido
               </Text>
-              <Text className="text-gray-600 text-center mt-2">
+              <Text className="text-center mt-2" style={{ color: colors.muted }}>
                 Inicia sesión para continuar
               </Text>
             </View>
@@ -71,16 +73,15 @@ export default function LoginScreen() {
               onPress={signIn}
               disabled={loading}
               activeOpacity={0.8}
-              className={`rounded-lg py-4 px-4 flex-row items-center justify-center mb-6 ${
-                loading ? 'bg-gray-200' : 'bg-white'
-              }`}
+              className="rounded-lg py-4 px-4 flex-row items-center justify-center mb-6"
               style={{
                 borderWidth: 1,
-                borderColor: '#D1D5DB',
+                borderColor: colors.lineStrong,
+                backgroundColor: loading ? colors.subtle : colors.surface,
               }}
             >
               {loading ? (
-                <ActivityIndicator color="#374151" />
+                <ActivityIndicator color={colors.ink} />
               ) : (
                 <>
                   <View className="mr-3">
@@ -103,7 +104,7 @@ export default function LoginScreen() {
                       />
                     </Svg>
                   </View>
-                  <Text className="text-gray-700 text-base font-semibold">
+                  <Text className="text-base font-semibold" style={{ color: colors.ink }}>
                     Continuar con Google
                   </Text>
                 </>

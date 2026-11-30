@@ -1,40 +1,25 @@
-import { View, Text, Pressable } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { View, Text, Pressable } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { useTheme } from '@/shared/theme/colors';
 
-export default function Dialog({
-  type = "error",
-  message,
-  onClose,
-}) {
-  const isError = type === "error";
+export default function Dialog({ type = 'error', message, onClose }) {
+  const { colors } = useTheme();
+  const isError = type === 'error';
+  const tone = isError
+    ? { bg: colors.dangerSoft, icon: colors.danger, text: colors.dangerStrong }
+    : { bg: colors.successSoft, icon: colors.success, text: colors.successStrong };
 
   return (
-    <View
-      className={`flex-row items-start gap-2 p-3 rounded-lg mb-3 ${
-        isError ? "bg-red-100" : "bg-green-100"
-      }`}
-    >
-      <Ionicons
-        name={isError ? "alert-circle" : "checkmark-circle"}
-        size={22}
-        color={isError ? "#dc2626" : "#16a34a"}
-      />
+    <View className="flex-row items-start gap-2 p-3 rounded-lg mb-3" style={{ backgroundColor: tone.bg }}>
+      <Ionicons name={isError ? 'alert-circle' : 'checkmark-circle'} size={22} color={tone.icon} />
 
-      <Text
-        className={`flex-1 text-sm ${
-          isError ? "text-red-700" : "text-green-700"
-        }`}
-      >
+      <Text className="flex-1 text-sm" style={{ color: tone.text }}>
         {message}
       </Text>
 
       {onClose && (
         <Pressable onPress={onClose}>
-          <Ionicons
-            name="close"
-            size={18}
-            color={isError ? "#dc2626" : "#16a34a"}
-          />
+          <Ionicons name="close" size={18} color={tone.icon} />
         </Pressable>
       )}
     </View>
