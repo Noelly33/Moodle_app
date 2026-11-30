@@ -1,26 +1,31 @@
-export const colors = {
-  primary: '#2160C4',
-  primaryLight: '#3B82F6',
-  text: '#1F2937',
-  textMuted: '#6B7280',
-  border: '#E5E7EB',
-  background: '#F9FAFB',
-  white: '#FFFFFF',
-  danger: '#DC2626',
-  success: '#16A34A',
-  warningBg: '#FEF3C7',
-  warningText: '#92400E',
+import palette from './palette';
+
+/**
+ * Colores para estilos JS (style={{ ... }}, props `color` de íconos, etc.).
+ * Los valores vienen de palette.js; en clases de NativeWind usar los nombres de tailwind.config.js.
+ */
+export const colors = palette;
+
+/** Etiqueta de color por tipo de módulo de Moodle (assign, forum, resource...). */
+export const moduleColors: Record<string, { bg: string; text: string }> = {
+  assign: { bg: palette.taskSoft, text: palette.task },
+  forum: { bg: palette.forumSoft, text: palette.forum },
+  resource: { bg: palette.resourceSoft, text: palette.resource },
+  course: { bg: palette.primarySoft, text: palette.primaryDark },
+  default: { bg: palette.subtle, text: palette.muted },
 };
 
-export const moduleColors: Record<string, { bg: string; text: string }> = {
-  assign: { bg: '#FEE2E2', text: '#DC2626' },
-  forum: { bg: '#EDE9FE', text: '#7C3AED' },
-  resource: { bg: '#DBEAFE', text: '#2563EB' },
-  default: { bg: '#F3F4F6', text: '#6B7280' },
+/** Sombra suave de las tarjetas. */
+export const cardShadow = {
+  shadowColor: palette.shadow,
+  shadowOffset: { width: 0, height: 2 },
+  shadowOpacity: 0.08,
+  shadowRadius: 4,
+  elevation: 2,
 };
 
 export const headerOptions = {
-  headerStyle: { backgroundColor: colors.primary },
-  headerTintColor: colors.white,
+  headerStyle: { backgroundColor: palette.primary },
+  headerTintColor: palette.onPrimary,
   headerShadowVisible: false,
 };
