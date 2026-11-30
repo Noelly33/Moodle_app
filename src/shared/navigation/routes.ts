@@ -35,6 +35,13 @@ export const routes = {
     }),
 
   profile: () => router.push('/(app)/perfil'),
+
+  calendar: () => router.push('/(app)/calendario'),
+
+  grades: () => router.push('/(app)/calificaciones'),
+
+  courseGrades: (courseId: Id, courseName?: string) =>
+    router.push({ pathname: '/(app)/calificaciones/[courseId]', params: { courseId, courseName } }),
 };
 
 export function openModule(courseId: Id, module: { id: Id; instance: Id; name: string; type: string }) {
