@@ -1,20 +1,12 @@
 import { View, Text } from 'react-native';
 import HtmlContent from '@/shared/components/ui/HtmlContent';
-import { colors, cardShadow } from '@/shared/theme/colors';
+import { cardStyle, useTheme } from '@/shared/theme/colors';
 
 export default function CourseInfoCard({ title, description, isHtml = false }) {
+  const { colors } = useTheme();
+
   return (
-    <View
-      style={{
-        borderWidth: 1,
-        borderColor: colors.line,
-        borderRadius: 12,
-        backgroundColor: colors.surface,
-        padding: 16,
-        marginBottom: 16,
-        ...cardShadow,
-      }}
-    >
+    <View style={{ ...cardStyle(colors), padding: 16, marginBottom: 16 }}>
       {title ? (
         <Text style={{ fontSize: 20, fontWeight: 'bold', color: colors.ink, marginBottom: 8 }}>{title}</Text>
       ) : null}

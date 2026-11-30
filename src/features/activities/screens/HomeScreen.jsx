@@ -2,19 +2,16 @@ import { View } from 'react-native';
 import { Stack } from 'expo-router';
 import ActivityList from '../components/ActivityList';
 import { useMyActivities } from '../hooks/useActivities';
-import { routes } from '@/shared/navigation/routes';
+import { openActivity } from '../navigation';
+import { useTheme } from '@/shared/theme/colors';
 import { LoadingView, ErrorView, OfflineBanner } from '@/shared/components/ui/StateViews';
 
 export default function HomeScreen() {
+  const { colors } = useTheme();
   const { activities, offline, loading, error, reload } = useMyActivities();
 
-  const openActivity = activity => {
-    if (activity.tipo === 'assign') routes.assignment(activity.courseId, activity.activityId, activity.nombre);
-    else if (activity.tipo === 'forum') routes.forum(activity.courseId, activity.activityId, activity.nombre);
-  };
-
   return (
-    <View className="flex-1 bg-canvas">
+    <View style={{ flex: 1, backgroundColor: colors.canvas }}>
       <Stack.Screen options={{ headerTitle: 'Mis actividades' }} />
       <OfflineBanner visible={offline} />
 

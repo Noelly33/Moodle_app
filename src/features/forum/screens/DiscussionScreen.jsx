@@ -5,8 +5,10 @@ import Dialog from '@/shared/components/ui/Dialog';
 import { LoadingView, ErrorView, EmptyView } from '@/shared/components/ui/StateViews';
 import PostItem from '../components/PostItem';
 import { useDiscussion } from '../hooks/useForum';
+import { useTheme } from '@/shared/theme/colors';
 
 export default function DiscussionScreen() {
+  const { colors } = useTheme();
   const { courseId, forumId, discussionId, discussionTitle } = useLocalSearchParams();
   const { tree, closed, loading, error, reload, sending, sendReply } = useDiscussion(
     Number(courseId),
@@ -52,7 +54,9 @@ export default function DiscussionScreen() {
           refreshControl={<RefreshControl refreshing={loading} onRefresh={reload} />}
         >
           {alert && <Dialog type={alert.type} message={alert.message} onClose={() => setAlert(null)} />}
-          {closed && <Text className="text-danger font-semibold mb-3">Este foro ya no acepta respuestas.</Text>}
+          {closed && (
+            <Text className="font-semibold mb-3" style={{ color: colors.danger }}>Este foro ya no acepta respuestas.</Text>
+          )}
 
           {tree.length ? (
             tree.map(post => (

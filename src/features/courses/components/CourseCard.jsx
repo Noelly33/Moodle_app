@@ -1,21 +1,12 @@
 import { View, Text } from 'react-native';
-import { colors, moduleColors, cardShadow } from '@/shared/theme/colors';
+import { cardStyle, getModuleColors, useTheme } from '@/shared/theme/colors';
 
-const CourseCard = ({ data }) => {
-  const typeColor = moduleColors.course;
+export default function CourseCard({ data }) {
+  const { colors } = useTheme();
+  const typeColor = getModuleColors(colors, 'course');
 
   return (
-    <View
-      style={{
-        borderWidth: 1,
-        borderColor: colors.line,
-        borderRadius: 12,
-        backgroundColor: colors.surface,
-        marginBottom: 12,
-        overflow: 'hidden',
-        ...cardShadow,
-      }}
-    >
+    <View style={{ ...cardStyle(colors), marginBottom: 12, overflow: 'hidden' }}>
       <View style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 6, backgroundColor: colors.primary }} />
 
       <View style={{ padding: 16, paddingLeft: 22 }}>
@@ -29,9 +20,6 @@ const CourseCard = ({ data }) => {
               {data?.tipo?.toUpperCase() || 'CURSO'}
             </Text>
           </View>
-          {data?.fechaEntrega ? (
-            <Text style={{ color: colors.primary, fontSize: 13, fontWeight: '600' }}>{data.fechaEntrega}</Text>
-          ) : null}
         </View>
 
         {data?.curso ? (
@@ -42,6 +30,4 @@ const CourseCard = ({ data }) => {
       </View>
     </View>
   );
-};
-
-export default CourseCard;
+}

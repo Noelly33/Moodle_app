@@ -6,20 +6,21 @@ import ActivityCard from '@/shared/components/ui/ActivityCard';
 import HtmlContent from '@/shared/components/ui/HtmlContent';
 import { LoadingView, ErrorView, EmptyView, OfflineBanner } from '@/shared/components/ui/StateViews';
 import { openModule } from '@/shared/navigation/routes';
+import { useTheme } from '@/shared/theme/colors';
 import CourseInfoCard from '../components/CourseInfoCard';
 import { useCourseContent } from '../hooks/useCourses';
-import { colors } from '@/shared/theme/colors';
 
 const NAVIGABLE_TYPES = ['assign', 'forum', 'resource'];
 
 function SectionContent({ courseId, section }) {
+  const { colors } = useTheme();
   const modules = section.modules.filter(m => NAVIGABLE_TYPES.includes(m.type));
 
   return (
     <View>
       {section.summary ? (
         <View style={{ marginBottom: 16 }}>
-          <HtmlContent html={section.summary} horizontalPadding={104} tagsStyles={{ body: { fontSize: 13 } }} />
+          <HtmlContent html={section.summary} horizontalPadding={104} tagsStyles={{ body: { fontSize: 13, color: colors.ink } }} />
         </View>
       ) : null}
 
@@ -32,13 +33,14 @@ function SectionContent({ courseId, section }) {
           />
         ))
       ) : (
-        <Text className="text-muted text-sm text-center py-4">Sin actividades en esta unidad</Text>
+        <Text className="text-sm text-center py-4" style={{ color: colors.muted }}>Sin actividades en esta unidad</Text>
       )}
     </View>
   );
 }
 
 export default function CourseDetailScreen() {
+  const { colors } = useTheme();
   const { courseId, courseName } = useLocalSearchParams();
   const { sections, offline, loading, error, reload } = useCourseContent(Number(courseId));
 
@@ -55,7 +57,7 @@ export default function CourseDetailScreen() {
     title: (
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
         <Feather name="book" size={18} color={colors.ink} style={{ marginRight: 8 }} />
-        <Text>{section.title || `Unidad ${index + 1}`}</Text>
+        <Text style={{ color: colors.ink, fontWeight: '600', fontSize: 16 }}>{section.title || `Unidad ${index + 1}`}</Text>
       </View>
     ),
     content: <SectionContent courseId={courseId} section={section} />,
@@ -65,7 +67,7 @@ export default function CourseDetailScreen() {
     <>
       {header}
       <ScrollView
-        className="bg-surface"
+        style={{ backgroundColor: colors.canvas }}
         contentContainerStyle={{ padding: 16 }}
         refreshControl={<RefreshControl refreshing={loading} onRefresh={reload} />}
       >
@@ -78,7 +80,7 @@ export default function CourseDetailScreen() {
         {accordionItems.length ? (
           <Accordion items={accordionItems} />
         ) : (
-          <Text className="text-center text-muted mt-8">No hay unidades disponibles</Text>
+          <Text className="text-center mt-8" style={{ color: colors.muted }}>No hay unidades disponibles</Text>
         )}
       </ScrollView>
     </>
