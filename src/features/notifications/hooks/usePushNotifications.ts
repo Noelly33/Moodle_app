@@ -35,11 +35,15 @@ export function usePushListeners() {
       Toast.show({ type: 'info', text1: title || 'Notificación', text2: body || '' });
     });
 
+    // Al tocar la notificación se abre la pantalla relacionada (tipos que envían los jobs del backend).
     const tapped = Notifications.addNotificationResponseReceivedListener(response => {
       const data = response.notification.request.content.data as Record<string, unknown>;
-      if (data?.type === 'forum-reminder' && data.courseId && data.forumId) {
-        routes.forum(data.courseId as number, data.forumId as number);
-      }
+      const courseId = data?.courseId as number | undefined;
+      if (!courseId) return;
+
+      if (data.type === 'forum-reminder' && data.forumId) routes.forum(courseId, data.forumId as number);
+      else if (data.type === 'assign-reminder' && data.assignId) routes.assignment(courseId, data.assignId as number);
+      else if (data.type === 'grade') routes.courseGrades(courseId);
     });
 
     return () => {

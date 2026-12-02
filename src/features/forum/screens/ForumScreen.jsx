@@ -5,9 +5,11 @@ import { useForumDiscussions } from '../hooks/useForum';
 import { routes } from '@/shared/navigation/routes';
 import HtmlContent from '@/shared/components/ui/HtmlContent';
 import { LoadingView, ErrorView, EmptyView } from '@/shared/components/ui/StateViews';
+import { cardStyle, useTheme } from '@/shared/theme/colors';
 import { formatDate, formatDateTime } from '@/shared/utils/format';
 
 export default function ForumScreen() {
+  const { colors } = useTheme();
   const { courseId, forumId, forumName } = useLocalSearchParams();
   const { forum, discussions, closed, loading, error, reload } = useForumDiscussions(Number(courseId), Number(forumId));
 
@@ -28,10 +30,16 @@ export default function ForumScreen() {
         refreshControl={<RefreshControl refreshing={loading} onRefresh={reload} />}
         ListHeaderComponent={
           forum ? (
-            <View className="bg-white rounded-lg p-4 mb-4 border border-gray-200">
+            <View style={{ ...cardStyle(colors), padding: 16, marginBottom: 16 }}>
               {forum.intro ? <HtmlContent html={forum.intro} /> : null}
-              {forum.duedate ? <Text className="text-blue-600 mt-2">Fecha de entrega: {formatDateTime(forum.duedate)}</Text> : null}
-              {closed ? <Text className="text-red-600 mt-1 font-semibold">El foro está cerrado.</Text> : null}
+              {forum.duedate ? (
+                <Text className="mt-2 font-semibold" style={{ color: colors.primary }}>
+                  Fecha de entrega: {formatDateTime(forum.duedate)}
+                </Text>
+              ) : null}
+              {closed ? (
+                <Text className="mt-1 font-semibold" style={{ color: colors.danger }}>El foro está cerrado.</Text>
+              ) : null}
             </View>
           ) : null
         }

@@ -1,26 +1,44 @@
-export const colors = {
-  primary: '#2160C4',
-  primaryLight: '#3B82F6',
-  text: '#1F2937',
-  textMuted: '#6B7280',
-  border: '#E5E7EB',
-  background: '#F9FAFB',
-  white: '#FFFFFF',
-  danger: '#DC2626',
-  success: '#16A34A',
-  warningBg: '#FEF3C7',
-  warningText: '#92400E',
-};
+import type { ThemeColors } from './ThemeProvider';
 
-export const moduleColors: Record<string, { bg: string; text: string }> = {
-  assign: { bg: '#FEE2E2', text: '#DC2626' },
-  forum: { bg: '#EDE9FE', text: '#7C3AED' },
-  resource: { bg: '#DBEAFE', text: '#2563EB' },
-  default: { bg: '#F3F4F6', text: '#6B7280' },
-};
+export { useTheme, type ThemeColors } from './ThemeProvider';
 
-export const headerOptions = {
-  headerStyle: { backgroundColor: colors.primary },
-  headerTintColor: colors.white,
-  headerShadowVisible: false,
-};
+/** Color de etiqueta y franja según el tipo de módulo de Moodle (assign, forum, resource...). */
+export function getModuleColors(colors: ThemeColors, type?: string) {
+  switch (type) {
+    case 'assign':
+      return { bg: colors.taskSoft, text: colors.task };
+    case 'forum':
+      return { bg: colors.forumSoft, text: colors.forum };
+    case 'resource':
+      return { bg: colors.resourceSoft, text: colors.resource };
+    case 'course':
+      return { bg: colors.primarySoft, text: colors.primaryStrong };
+    default:
+      return { bg: colors.subtle, text: colors.muted };
+  }
+}
+
+/** Estilo base de las tarjetas: fondo, borde y sombra suave. */
+export function cardStyle(colors: ThemeColors) {
+  return {
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.line,
+    borderRadius: 12,
+    shadowColor: colors.shadow,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.08,
+    shadowRadius: 4,
+    elevation: 2,
+  };
+}
+
+/** Opciones de encabezado para los Stack de expo-router. */
+export function headerOptions(colors: ThemeColors) {
+  return {
+    headerStyle: { backgroundColor: colors.headerBg },
+    headerTintColor: colors.headerText,
+    headerShadowVisible: false,
+    contentStyle: { backgroundColor: colors.canvas },
+  };
+}

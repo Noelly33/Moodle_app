@@ -1,74 +1,35 @@
-import { TouchableOpacity, Text, ActivityIndicator, StyleSheet } from 'react-native';
+import { TouchableOpacity, Text, ActivityIndicator } from 'react-native';
+import { useTheme } from '@/shared/theme/colors';
 
-export default function Button({ children, onPress, color = 'primary', loading = false, ...props }) {
-  const getButtonStyle = () => {
-    switch (color) {
-      case 'danger':
-        return styles.dangerButton;
-      case 'success':
-        return styles.successButton;
-      default:
-        return styles.primaryButton;
-    }
-  };
-
-  const getTextStyle = () => {
-    switch (color) {
-      case 'danger':
-        return styles.dangerText;
-      case 'success':
-        return styles.successText;
-      default:
-        return styles.primaryText;
-    }
-  };
+/** Botón principal. color: "primary" | "danger" | "success". */
+export default function Button({ children, onPress, color = 'primary', loading = false, disabled = false, style, ...props }) {
+  const { colors } = useTheme();
+  const background = disabled ? colors.disabled : colors[color] || colors.primary;
 
   return (
     <TouchableOpacity
-      style={[styles.button, getButtonStyle()]}
+      style={[
+        {
+          paddingVertical: 12,
+          paddingHorizontal: 24,
+          borderRadius: 8,
+          alignItems: 'center',
+          justifyContent: 'center',
+          minHeight: 48,
+          backgroundColor: background,
+        },
+        style,
+      ]}
       onPress={onPress}
-      disabled={loading}
+      disabled={loading || disabled}
       activeOpacity={0.8}
       {...props}
     >
       {loading ? (
-        <ActivityIndicator color="#FFFFFF" />
+        <ActivityIndicator color={colors.onPrimary} />
       ) : (
-        <Text style={[styles.text, getTextStyle()]}>{children}</Text>
+        <Text style={{ fontSize: 16, fontWeight: '600', color: colors.onPrimary }}>{children}</Text>
       )}
     </TouchableOpacity>
   );
 }
-
-const styles = StyleSheet.create({
-  button: {
-    paddingVertical: 12,
-    paddingHorizontal: 24,
-    borderRadius: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-    minHeight: 48,
-  },
-  primaryButton: {
-    backgroundColor: '#2563EB',
-  },
-  dangerButton: {
-    backgroundColor: '#DC2626',
-  },
-  successButton: {
-    backgroundColor: '#16A34A',
-  },
-  text: {
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  primaryText: {
-    color: '#FFFFFF',
-  },
-  dangerText: {
-    color: '#FFFFFF',
-  },
-  successText: {
-    color: '#FFFFFF',
-  },
-});
