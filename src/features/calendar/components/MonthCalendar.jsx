@@ -98,15 +98,24 @@ export default function MonthCalendar({ month, activitiesByDay, selectedDate, on
         </View>
       ))}
 
-      <View className="flex-row justify-center mt-3" style={{ gap: 16 }}>
+      <View
+        style={{
+          flexDirection: 'row',
+          alignSelf: 'stretch',
+          marginTop: 12,
+        }}
+      >
         {[
           ['pendiente', 'Pendiente'],
           ['entregada', 'Entregada'],
           ['vencida', 'Vencida'],
         ].map(([status, label]) => (
-          <View key={status} className="flex-row items-center">
+          <View
+            key={status}
+            style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}
+          >
             <View style={{ width: 8, height: 8, borderRadius: 4, marginRight: 6, backgroundColor: statusColor(colors, status) }} />
-            <Text className="text-xs" style={{ color: colors.muted }}>{label}</Text>
+            <Text className="text-xs" style={{ color: colors.muted, flexShrink: 0 }}>{label}</Text>
           </View>
         ))}
       </View>
