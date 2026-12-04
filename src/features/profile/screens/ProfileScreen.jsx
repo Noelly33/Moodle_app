@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { View, Text, TextInput, Image, Pressable, ScrollView, ActivityIndicator, Alert } from 'react-native';
 import { Feather } from '@expo/vector-icons';
+import Toast from 'react-native-toast-message';
 import { getAuthToken } from '@/core/http/authSession';
 import Button from '@/shared/components/ui/Button';
 import Card from '@/shared/components/ui/Card';
@@ -116,7 +117,9 @@ export default function ProfileScreen() {
   const handle = async (action, successMessage) => {
     try {
       const done = await action();
-      if (done !== false && successMessage) Alert.alert('Listo', successMessage);
+      if (done !== false && successMessage) {
+        Toast.show({ type: 'success', text1: 'Listo', text2: successMessage });
+      }
     } catch (err) {
       Alert.alert('Error', err.message || 'No se pudo completar la acción');
     }

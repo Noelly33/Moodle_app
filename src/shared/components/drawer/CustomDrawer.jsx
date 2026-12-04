@@ -7,9 +7,11 @@ import Button from '../ui/Button';
 import { useAuth } from '@/features/auth/context/AuthProvider';
 import { useRouter } from 'expo-router';
 import { useTheme } from '@/shared/theme/colors';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function CustomDrawer({ onNavigate }) {
   const { colors } = useTheme();
+  const insets = useSafeAreaInsets();
   const menu = menuItems;
   const loading = false;
   const router = useRouter();
@@ -98,7 +100,7 @@ export default function CustomDrawer({ onNavigate }) {
       </ScrollView>
 
       {/* Botón cerrar sesión */}
-      <View style={{ padding: 16 }}>
+      <View style={{ padding: 16, paddingBottom: insets.bottom + 16 }}>
         <Button color="danger" onPress={handleLogout}>
           Cerrar sesión
         </Button>

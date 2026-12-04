@@ -5,9 +5,48 @@ import { useTheme } from '@/shared/theme/colors';
 export function LoadingView({ message }) {
   const { colors } = useTheme();
   return (
-    <View className="flex-1 justify-center items-center p-6">
-      <ActivityIndicator size="large" color={colors.primary} />
-      {message ? <Text className="mt-3" style={{ color: colors.muted }}>{message}</Text> : null}
+    <View
+      style={{
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: 24,
+        backgroundColor: colors.canvas,
+      }}
+    >
+      <View
+        style={{
+          width: '100%',
+          maxWidth: 340,
+          alignItems: 'center',
+          paddingHorizontal: 24,
+          paddingVertical: 28,
+          borderRadius: 20,
+          borderWidth: 1,
+          borderColor: colors.line,
+          backgroundColor: colors.surface,
+        }}
+      >
+        <View
+          style={{
+            width: 64,
+            height: 64,
+            alignItems: 'center',
+            justifyContent: 'center',
+            marginBottom: 18,
+            borderRadius: 32,
+            backgroundColor: colors.primarySoft,
+          }}
+        >
+          <ActivityIndicator size="large" color={colors.primary} />
+        </View>
+        <Text style={{ color: colors.ink, fontSize: 17, fontWeight: '700', textAlign: 'center' }}>
+          {message || 'Cargando...'}
+        </Text>
+        <Text style={{ marginTop: 8, color: colors.muted, fontSize: 14, textAlign: 'center' }}>
+          Espera un momento mientras preparamos la información.
+        </Text>
+      </View>
     </View>
   );
 }
