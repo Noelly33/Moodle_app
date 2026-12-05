@@ -1,14 +1,20 @@
-import { useState } from 'react';
-import { View, Text, ScrollView, ActivityIndicator, TouchableOpacity, Alert } from 'react-native';
+import { useEffect, useState } from 'react';
+import { View, Text, ScrollView, ActivityIndicator, TouchableOpacity } from 'react-native';
 import { useLocalSearchParams, Stack } from 'expo-router';
 import { MaterialIcons, Feather } from '@expo/vector-icons';
+import Toast from 'react-native-toast-message';
 import Card from '@/shared/components/ui/Card';
 import HtmlContent from '@/shared/components/ui/HtmlContent';
 import { LoadingView, ErrorView, EmptyView, OfflineBanner } from '@/shared/components/ui/StateViews';
 import { useTheme } from '@/shared/theme/colors';
-import { formatFileSize } from '@/shared/utils/format';
+import { formatDateTime, formatFileSize } from '@/shared/utils/format';
 import { useCourseResource } from '../hooks/useResources';
-import { downloadAndOpen } from '../service';
+import {
+  downloadAndOpen,
+  getOfflineResourceFile,
+  openDownloadedResource,
+  saveResourceForOffline,
+} from '../service';
 
 function FileIcon({ mimetype }) {
   const { colors } = useTheme();
@@ -21,7 +27,23 @@ export default function ResourceScreen() {
   const { colors } = useTheme();
   const { courseId, resourceId, resourceName } = useLocalSearchParams();
   const { resource, offline, loading, error, reload } = useCourseResource(Number(courseId), Number(resourceId));
-  const [downloadingUrl, setDownloadingUrl] = useState(null);
+  const [offlineFiles, setOfflineFiles] = useState({});
+  const [busyUrl, setBusyUrl] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    if (!resource) return undefined;
+
+    Promise.all(resource.files.map(async file => [file.fileurl, await getOfflineResourceFile(file)]))
+      .then(entries => {
+        if (active) setOfflineFiles(Object.fromEntries(entries.filter(([, saved]) => saved)));
+      })
+      .catch(error => console.warn('No se pudo consultar los recursos guardados:', error));
+
+    return () => {
+      active = false;
+    };
+  }, [resource]);
 
   const title = resource?.name || resourceName || 'Recurso';
   const header = <Stack.Screen options={{ headerTitle: title }} />;
@@ -32,12 +54,28 @@ export default function ResourceScreen() {
 
   const handleOpen = async file => {
     try {
-      setDownloadingUrl(file.fileurl);
-      await downloadAndOpen(file);
+      setBusyUrl(file.fileurl);
+      const saved = offlineFiles[file.fileurl] ?? await getOfflineResourceFile(file);
+      if (saved) setOfflineFiles(current => ({ ...current, [file.fileurl]: saved }));
+      if (saved) await openDownloadedResource(file, saved.localUri);
+      else await downloadAndOpen(file);
     } catch (err) {
-      Alert.alert('Error', err.message || 'No se pudo abrir el archivo');
+      Toast.show({ type: 'error', text1: 'No se pudo abrir', text2: err.message || 'Intenta nuevamente.' });
     } finally {
-      setDownloadingUrl(null);
+      setBusyUrl(null);
+    }
+  };
+
+  const handleSaveOffline = async file => {
+    try {
+      setBusyUrl(file.fileurl);
+      const saved = await saveResourceForOffline(file, Number(courseId), Number(resourceId));
+      setOfflineFiles(current => ({ ...current, [file.fileurl]: saved }));
+      Toast.show({ type: 'success', text1: 'Recurso guardado', text2: 'Ya está disponible sin conexión.' });
+    } catch (err) {
+      Toast.show({ type: 'error', text1: 'No se pudo guardar', text2: err.message || 'Intenta nuevamente.' });
+    } finally {
+      setBusyUrl(null);
     }
   };
 
@@ -64,7 +102,8 @@ export default function ResourceScreen() {
 
         <Card title={`Archivos (${resource.files.length})`}>
           {resource.files.map((file, index) => {
-            const downloading = downloadingUrl === file.fileurl;
+            const busy = busyUrl === file.fileurl;
+            const saved = offlineFiles[file.fileurl];
             return (
               <View
                 key={file.fileurl}
@@ -79,19 +118,39 @@ export default function ResourceScreen() {
                   </View>
                 </View>
 
+                {saved ? (
+                  <Text className="text-xs mb-2" style={{ color: saved.isOutdated ? colors.warningStrong : colors.successStrong }}>
+                    {saved.isOutdated ? 'Copia guardada desactualizada' : 'Disponible sin conexión'}
+                    {' · Guardado '}
+                    {formatDateTime(saved.downloadedAt)}
+                  </Text>
+                ) : null}
+
                 <TouchableOpacity
                   onPress={() => handleOpen(file)}
-                  disabled={Boolean(downloadingUrl)}
+                  disabled={Boolean(busyUrl)}
                   className="rounded-lg p-3 flex-row items-center justify-center"
-                  style={{ backgroundColor: downloadingUrl ? colors.disabled : colors.primary }}
+                  style={{ backgroundColor: busy ? colors.disabled : colors.primary }}
                 >
-                  {downloading ? (
+                  {busy ? (
                     <ActivityIndicator color={colors.onPrimary} size="small" />
                   ) : (
-                    <Feather name="download" size={18} color={colors.onPrimary} />
+                    <Feather name={saved ? 'file' : 'download'} size={18} color={colors.onPrimary} />
                   )}
                   <Text className="font-medium ml-2" style={{ color: colors.onPrimary }}>
-                    {downloading ? 'Descargando...' : 'Abrir archivo'}
+                    {busy ? 'Procesando...' : saved ? 'Abrir archivo guardado' : 'Abrir archivo'}
+                  </Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  onPress={() => handleSaveOffline(file)}
+                  disabled={Boolean(busyUrl)}
+                  className="rounded-lg p-3 flex-row items-center justify-center mt-2"
+                  style={{ backgroundColor: colors.subtle }}
+                >
+                  <Feather name={saved?.isOutdated ? 'refresh-cw' : 'download'} size={18} color={colors.primary} />
+                  <Text className="font-medium ml-2" style={{ color: colors.primary }}>
+                    {saved ? 'Actualizar copia guardada' : 'Guardar sin conexión'}
                   </Text>
                 </TouchableOpacity>
               </View>
