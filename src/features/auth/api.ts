@@ -7,3 +7,8 @@ export async function loginWithGoogle(idToken: string): Promise<string> {
   });
   return data.token;
 }
+
+export async function fetchCourseRole(courseId: number): Promise<string | null> {
+  const data = await api.get<{ role: string | null }>(`/auth/role/${courseId}`);
+  return data.role;
+}
