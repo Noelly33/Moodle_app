@@ -1,6 +1,7 @@
 export type Forum = {
   id: number;
   course: number;
+  type?: string;
   name: string;
   intro: string;
   duedate: number;
