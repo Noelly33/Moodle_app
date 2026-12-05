@@ -42,5 +42,15 @@ export async function initDatabase() {
       sectionName TEXT,
       files TEXT NOT NULL
     );
+
+    CREATE TABLE IF NOT EXISTS offline_resource_files (
+      fileUrl TEXT PRIMARY KEY NOT NULL,
+      courseId INTEGER NOT NULL,
+      resourceId INTEGER NOT NULL,
+      filename TEXT NOT NULL,
+      localUri TEXT NOT NULL,
+      remoteModified INTEGER NOT NULL,
+      downloadedAt INTEGER NOT NULL
+    );
   `);
 }
