@@ -1,6 +1,7 @@
-import { View, Text, TouchableOpacity, ActivityIndicator, Alert } from 'react-native';
+import { View, Text, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { useState } from 'react';
 import * as DocumentPicker from 'expo-document-picker';
+import Toast from 'react-native-toast-message';
 import { formatFileSize } from '@/shared/utils/format';
 import { useTheme } from '@/shared/theme/colors';
 
@@ -10,7 +11,7 @@ const ACCEPTED_TYPES = [
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
 ];
 
-export default function FilePicker({ onSubmit, submitting = false }) {
+export default function FilePicker({ onSubmit, submitting = false, submitLabel = 'Enviar archivo' }) {
   const { colors } = useTheme();
   const [selectedFile, setSelectedFile] = useState(null);
 
@@ -19,7 +20,7 @@ export default function FilePicker({ onSubmit, submitting = false }) {
       const result = await DocumentPicker.getDocumentAsync({ type: ACCEPTED_TYPES, copyToCacheDirectory: true });
       if (!result.canceled && result.assets?.[0]) setSelectedFile(result.assets[0]);
     } catch (error) {
-      Alert.alert('Error', 'No se pudo seleccionar el archivo');
+      Toast.show({ type: 'error', text1: 'Error', text2: 'No se pudo seleccionar el archivo.' });
     }
   };
 
@@ -63,7 +64,7 @@ export default function FilePicker({ onSubmit, submitting = false }) {
           {submitting ? (
             <ActivityIndicator color={colors.onPrimary} />
           ) : (
-            <Text className="font-semibold text-sm" style={{ color: colors.onPrimary }}>Enviar archivo</Text>
+            <Text className="font-semibold text-sm" style={{ color: colors.onPrimary }}>{submitLabel}</Text>
           )}
         </TouchableOpacity>
       )}
