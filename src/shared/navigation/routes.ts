@@ -5,10 +5,17 @@ type Id = number | string;
 export const routes = {
   home: () => router.push('/(app)'),
 
+  search: () => router.push('/(app)/buscar'),
+
+  offlineResources: () => router.push('/(app)/descargas'),
+
   courses: () => router.push('/(app)/cursos'),
 
   course: (courseId: Id, courseName?: string) =>
     router.push({ pathname: '/(app)/cursos/[courseId]', params: { courseId, courseName } }),
+
+  teacherAssignments: (courseId: Id, courseName?: string) =>
+    router.push({ pathname: '/(app)/cursos/[courseId]/calificar', params: { courseId, courseName } }),
 
   assignment: (courseId: Id, assignId: Id, assignName?: string) =>
     router.push({

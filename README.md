@@ -5,7 +5,9 @@ tareas, foros, recursos y notificaciones push. Inicia sesión con Google y funci
 
 Necesita el backend en ejecución: [Moodle-Backend](https://github.com/AbrahamzzZ/Moodle-Backend).
 
-📘 **Arquitectura y guía para extenderla:** [docs/Manual_Tecnico_App.docx](docs/Manual_Tecnico_App.docx)
+**Manual de usuario y técnico:** [docs/Manual_Tecnico.docx](docs/Manual_Tecnico.docx)
+
+Consulta el manual para conocer las funciones de estudiantes y docentes, la búsqueda y el uso de recursos sin conexión.
 
 ## Requisitos
 
@@ -47,7 +49,7 @@ Al clonar, la app no compila ni permite iniciar sesión hasta configurar estos s
   después de la primera compilación) en Google Cloud y en Firebase.
 
 El paso a paso, tanto para unirse al proyecto existente como para configurar proyectos propios, está en el
-[manual técnico](docs/Manual_Tecnico_App.docx), sección 12, "Configurar Firebase, Google Sign-In y Expo".
+[manual](docs/Manual_Tecnico.docx), sección 12, "Configurar Firebase, Google Sign-In y Expo".
 
 ## Ejecutar
 
@@ -66,6 +68,8 @@ npx expo start
 y abrir la app instalada. Volver a ejecutar `npx expo run:android` solo al agregar librerías nativas o cambiar
 `app.json`. Si se cambia el `.env`, reiniciar con `npx expo start --clear`.
 
+Después de actualizar el código, recarga la app desde Expo. Para cambios de librerías nativas o de `app.json`, compila e instala de nuevo con `npx expo run:android`.
+
 ## Problemas frecuentes
 
 | Problema | Solución |
@@ -75,4 +79,4 @@ y abrir la app instalada. Volver a ejecutar `npx expo run:android` solo al agreg
 | Error de Java/JDK al compilar | Verificar JDK 17 y que `android/local.properties` tenga `sdk.dir=C:\\Users\\TU_USUARIO\\AppData\\Local\\Android\\Sdk` |
 | Error de Google Sign-In | Registrar la SHA-1 del equipo en Google Cloud |
 
-Más casos en el [manual técnico](docs/Manual_Tecnico_App.docx), sección 15.
+Más casos en el [manual](docs/Manual_Tecnico.docx), sección 13.

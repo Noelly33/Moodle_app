@@ -15,6 +15,10 @@ export function isForumClosed(forum: Forum | null) {
   return Boolean(forum?.cutoffdate) && isPast(forum!.cutoffdate);
 }
 
+export function isAnnouncementsForum(forum: Forum | null) {
+  return forum?.type === 'news' || forum?.type === 'announcements';
+}
+
 export async function getDiscussions(forumId: number) {
   await requireOnline(OFFLINE_MESSAGE);
   return fetchDiscussions(forumId);

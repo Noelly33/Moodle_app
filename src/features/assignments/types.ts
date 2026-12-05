@@ -10,6 +10,7 @@ export type Assignment = {
   cmid: number;
   courseId: number;
   name: string;
+  gradeMax: number | null;
   intro: string;
   duedate: number | null;
   cutoffdate: number | null;

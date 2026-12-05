@@ -10,7 +10,7 @@ import { useTheme } from '@/shared/theme/colors';
 export default function DiscussionScreen() {
   const { colors } = useTheme();
   const { courseId, forumId, discussionId, discussionTitle } = useLocalSearchParams();
-  const { tree, closed, loading, error, reload, sending, sendReply } = useDiscussion(
+  const { tree, closed, announcements, loading, error, reload, sending, sendReply } = useDiscussion(
     Number(courseId),
     Number(forumId),
     Number(discussionId)
@@ -57,13 +57,18 @@ export default function DiscussionScreen() {
           {closed && (
             <Text className="font-semibold mb-3" style={{ color: colors.danger }}>Este foro ya no acepta respuestas.</Text>
           )}
+          {announcements && (
+            <Text className="font-semibold mb-3" style={{ color: colors.muted }}>
+              Foro de anuncios: solo el docente puede publicar.
+            </Text>
+          )}
 
           {tree.length ? (
             tree.map(post => (
               <PostItem
                 key={post.id}
                 post={post}
-                canReply={!closed}
+                canReply={!closed && !announcements}
                 replyToId={replyToId}
                 onSelectReply={selectReply}
                 message={message}

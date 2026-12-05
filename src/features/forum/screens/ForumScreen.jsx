@@ -1,5 +1,6 @@
 import { FlatList, RefreshControl, Text, View } from 'react-native';
-import { useLocalSearchParams, Stack } from 'expo-router';
+import { useCallback, useRef } from 'react';
+import { Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import DiscussionCard from '../components/DiscussionCard';
 import { useForumDiscussions } from '../hooks/useForum';
 import { routes } from '@/shared/navigation/routes';
@@ -12,6 +13,18 @@ export default function ForumScreen() {
   const { colors } = useTheme();
   const { courseId, forumId, forumName } = useLocalSearchParams();
   const { forum, discussions, closed, loading, error, reload } = useForumDiscussions(Number(courseId), Number(forumId));
+  const firstFocus = useRef(true);
+
+  useFocusEffect(
+    useCallback(() => {
+      if (firstFocus.current) {
+        firstFocus.current = false;
+        return;
+      }
+
+      reload();
+    }, [reload])
+  );
 
   const header = <Stack.Screen options={{ headerTitle: forum?.name || forumName || 'Foro' }} />;
 

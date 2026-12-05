@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useAsync } from '@/shared/hooks/useAsync';
-import { getDiscussions, getForum, getPosts, isForumClosed, reply } from '../service';
+import { getDiscussions, getForum, getPosts, isAnnouncementsForum, isForumClosed, reply } from '../service';
 import { buildPostTree } from '../utils/buildPostTree';
 
 export function useForumDiscussions(courseId: number, forumId: number) {
@@ -38,6 +38,7 @@ export function useDiscussion(courseId: number, forumId: number, discussionId: n
   return {
     tree: buildPostTree(data?.posts ?? []),
     closed: isForumClosed(data?.forum ?? null),
+    announcements: isAnnouncementsForum(data?.forum ?? null),
     reload,
     sending,
     sendReply,

@@ -1,11 +1,15 @@
 import { View, Text, ScrollView, RefreshControl } from 'react-native';
 import { useLocalSearchParams, Stack } from 'expo-router';
 import Feather from '@expo/vector-icons/Feather';
+import { useAsync } from '@/shared/hooks/useAsync';
+import { fetchCourseRole } from '@/features/auth/api';
+import Button from '@/shared/components/ui/Button';
 import Accordion from '@/shared/components/ui/Accordion';
 import ActivityCard from '@/shared/components/ui/ActivityCard';
+import Card from '@/shared/components/ui/Card';
 import HtmlContent from '@/shared/components/ui/HtmlContent';
 import { LoadingView, ErrorView, EmptyView, OfflineBanner } from '@/shared/components/ui/StateViews';
-import { openModule } from '@/shared/navigation/routes';
+import { openModule, routes } from '@/shared/navigation/routes';
 import { useTheme } from '@/shared/theme/colors';
 import CourseInfoCard from '../components/CourseInfoCard';
 import { useCourseContent } from '../hooks/useCourses';
@@ -43,6 +47,7 @@ export default function CourseDetailScreen() {
   const { colors } = useTheme();
   const { courseId, courseName } = useLocalSearchParams();
   const { sections, offline, loading, error, reload } = useCourseContent(Number(courseId));
+  const { data: role } = useAsync(() => fetchCourseRole(Number(courseId)), [courseId]);
 
   const header = <Stack.Screen options={{ headerTitle: courseName || 'Detalle del curso' }} />;
 
@@ -74,6 +79,17 @@ export default function CourseDetailScreen() {
         <OfflineBanner visible={offline} />
 
         <CourseInfoCard description={general?.summary || 'Sin descripción disponible'} isHtml={!!general?.summary} />
+
+        {role === 'docente' ? (
+          <Card title="Herramientas docentes" icon="clipboard">
+            <Text className="mb-3" style={{ color: colors.muted }}>
+              Revisa quién entregó las tareas y cuáles están pendientes de calificar.
+            </Text>
+            <Button onPress={() => routes.teacherAssignments(courseId, courseName)}>
+              Revisar entregas
+            </Button>
+          </Card>
+        ) : null}
 
         {general ? <SectionContent courseId={courseId} section={{ ...general, summary: '' }} /> : null}
 
