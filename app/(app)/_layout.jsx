@@ -15,6 +15,8 @@ export default function AppLayout() {
       <Stack screenOptions={{ ...headerOptions(colors), headerShown: true, headerLeft: () => <MenuButton /> }}>
         <Stack.Screen name="index" options={{ title: 'Mis actividades' }} />
         <Stack.Screen name="calendario" options={{ title: 'Calendario' }} />
+        <Stack.Screen name="buscar" options={{ title: 'Buscar' }} />
+        <Stack.Screen name="descargas" options={{ title: 'Recursos sin conexión' }} />
         <Stack.Screen name="perfil" options={{ title: 'Perfil' }} />
         <Stack.Screen name="cursos" options={{ headerShown: false }} />
         <Stack.Screen name="calificaciones" options={{ headerShown: false }} />
