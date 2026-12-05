@@ -29,26 +29,52 @@ export function useRegisterPushToken(authToken: string | null) {
 }
 
 export function usePushListeners() {
+  const lastHandled = useRef<{ id: string; at: number } | null>(null);
+
   useEffect(() => {
     const received = Notifications.addNotificationReceivedListener(notification => {
       const { title, body } = notification.request.content;
       Toast.show({ type: 'info', text1: title || 'Notificación', text2: body || '' });
     });
 
-    // Al tocar la notificación se abre la pantalla relacionada (tipos que envían los jobs del backend).
-    const tapped = Notifications.addNotificationResponseReceivedListener(response => {
-      const data = response.notification.request.content.data as Record<string, unknown>;
-      const courseId = data?.courseId as number | undefined;
-      if (!courseId) return;
+    const openFromNotification = (response: Notifications.NotificationResponse | null) => {
+      if (!response) return;
 
-      if (data.type === 'forum-reminder' && data.forumId) routes.forum(courseId, data.forumId as number);
-      else if (data.type === 'assign-reminder' && data.assignId) routes.assignment(courseId, data.assignId as number);
-      else if (data.type === 'grade') routes.courseGrades(courseId);
-    });
+      const id = response.notification.request.identifier;
+      const now = Date.now();
+      if (lastHandled.current?.id === id && now - lastHandled.current.at < 1500) return;
+      lastHandled.current = { id, at: now };
+
+      const data = response.notification.request.content.data as Record<string, unknown>;
+      const courseId = parsePositiveId(data.courseId);
+      if (courseId && data.type === 'forum-reminder') {
+        const forumId = parsePositiveId(data.forumId);
+        if (forumId) routes.forum(courseId, forumId);
+      } else if (courseId && data.type === 'assign-reminder') {
+        const assignId = parsePositiveId(data.assignId);
+        if (assignId) routes.assignment(courseId, assignId);
+      } else if (courseId && data.type === 'grade') {
+        routes.courseGrades(courseId);
+      }
+
+      Notifications.clearLastNotificationResponseAsync().catch(error =>
+        console.warn('No se pudo limpiar la última notificación:', error)
+      );
+    };
+
+    const tapped = Notifications.addNotificationResponseReceivedListener(openFromNotification);
+    Notifications.getLastNotificationResponseAsync()
+      .then(openFromNotification)
+      .catch(error => console.warn('No se pudo leer la última notificación:', error));
 
     return () => {
       received.remove();
       tapped.remove();
     };
   }, []);
+}
+
+function parsePositiveId(value: unknown): number | undefined {
+  const id = Number(value);
+  return Number.isInteger(id) && id > 0 ? id : undefined;
 }
